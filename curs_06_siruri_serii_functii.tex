@@ -1,0 +1,403 @@
+% Cursul 6 - 27 octombrie 2026.
+% Transcriere dupa cele sase pagini de curs primite de la o colega.
+% Ordinea materialului si calculele din curs au fost pastrate.
+% Titlul manuscris este «Curs 5 (continuare)»; numerotarea 6 este cea
+% ceruta pentru acest proiect.
+% Corecturi aprobate de Silvia: cuantificatorii lipsa din definitii,
+% distinctia dintre estimarea punctuala stricta si supremum,
+% semnul >= din inegalitatea mediilor. Sunt semnalate in text.
+% Nu au fost adaugate teoreme sau demonstratii absente din curs,
+% in afara precizarii cu epsilon/2 aprobate explicit.
+% Foloseste preambulul si macrocomenzile din main.tex.
+
+\section{Serii numerice (continuare). Șiruri și serii de funcții}
+\noindent\textit{Cursul 6 --- 27 octombrie 2026.}
+
+\subsection{Temă: studiul naturii a două serii}
+
+\subsubsection{1. Seria \texorpdfstring{$\sum\sin(\pi\sqrt{m^2+1})$}{sum sin(pi sqrt(m²+1))}}
+
+Să se studieze natura seriei
+\[
+\sum_{m=1}^{\infty}\sin\!\left(\pi\sqrt{m^2+1}\right).
+\]
+Notăm
+\[
+a_m=\sin\!\left(\pi\sqrt{m^2+1}\right),
+\qquad
+|a_m|=\left|\sin\!\left(\pi\sqrt{m^2+1}\right)\right|.
+\]
+Avem
+\begin{align*}
+a_m
+&=\sin\!\left(\pi m+\pi\sqrt{m^2+1}-\pi m\right)\\
+&=(-1)^m\sin\!\left(\pi\sqrt{m^2+1}-\pi m\right)\\
+&=(-1)^m\sin\!\left(\pi\bigl(\sqrt{m^2+1}-m\bigr)\right).
+\end{align*}
+Notăm
+\[
+b_m=\sin\!\left(\pi\bigl(\sqrt{m^2+1}-m\bigr)\right).
+\]
+Atunci
+\begin{align*}
+\lim_{m\to\infty}b_m
+&=\lim_{m\to\infty}
+\sin\!\left(\pi\,\frac{m^2+1-m^2}{\sqrt{m^2+1}+m}\right)\\
+&=\lim_{m\to\infty}\sin\!\left(\frac{\pi}{\sqrt{m^2+1}+m}\right)
+=\sin 0=0.
+\end{align*}
+Prin urmare,
+\[
+b_m=\sin\!\left(\frac{\pi}{\sqrt{m^2+1}+m}\right).
+\]
+În curs sunt scrise estimările
+\[
+\sqrt2\le\sqrt{m^2+1}<\infty,
+\qquad
+\sqrt2+1\le\sqrt{m^2+1}+m<\infty,
+\]
+\[
+0<\frac1{\sqrt{m^2+1}+m}
+\le\frac1{\sqrt2+1}<\frac12,
+\]
+de unde
+\[
+0<\frac{\pi}{\sqrt{m^2+1}+m}<\frac{\pi}{2}.
+\]
+Șirul
+\[
+\left(\frac{\pi}{\sqrt{m^2+1}+m}\right)_{m\ge1}
+\]
+este descrescător; argumentele sinusului se află în cadranul I.
+Rezultă că $(b_m)$ este descrescător și, împreună cu limita de mai sus,
+se obține concluzia din curs:
+\[
+\boxed{\displaystyle\sum_{m=1}^{\infty}a_m\text{ este convergentă}.}
+\]
+
+\subsubsection{2. Seria \texorpdfstring{$\sum\frac{\sin m}{m}$}{sum sin(m)/m}}
+
+Considerăm seria
+\[
+\sum_{m=1}^{\infty}\frac{\sin m}{m}.
+\]
+Notăm
+\[
+a_m=\sin m,\qquad b_m=\frac1m.
+\]
+Șirul $(b_m)$ este descrescător și
+\[
+\lim_{m\to\infty}b_m=\lim_{m\to\infty}\frac1m=0.
+\]
+Pentru sumele parțiale,
+\[
+S_m=\sin 1+\sin 2+\cdots+\sin m,
+\qquad
+|S_m|=|\sin 1+\sin 2+\cdots+\sin m|.
+\]
+Calculul din curs este
+\begin{align*}
+\sin 1\cdot S_m
+&=\sin 1\cdot\sin 1+\sin 1\cdot\sin 2+\cdots+\sin 1\cdot\sin m\\
+&=\frac12\bigl(\cos(1-1)-\cos(1+1)\bigr)\\
+&\quad+\frac12\bigl(\cos(2-1)-\cos(2+1)\bigr)+\cdots\\
+&\quad+\frac12\bigl(\cos(m-1)-\cos(m+1)\bigr)\\
+&=\frac12\sum_{k=1}^{m}\bigl(\cos(k-1)-\cos(k+1)\bigr)\\
+&=\frac12\bigl(\cos0+\cos1-\cos m-\cos(m+1)\bigr)\\
+&=\frac12\bigl(1+\cos1-(\cos m+\cos(m+1))\bigr).
+\end{align*}
+Astfel,
+\[
+S_m=\frac{1+\cos1-(\cos m+\cos(m+1))}{2\sin1}.
+\]
+Estimările din curs sunt
+\begin{gather*}
+-1<\cos m<1,\qquad -1<\cos(m+1)<1,\\
+-2<\cos m+\cos(m+1)<2,\\
+-2<-(\cos m+\cos(m+1))<2,\\
+\cos1-1<\cos1+1-(\cos m+\cos(m+1))<3+\cos1,
+\end{gather*}
+de unde
+\[
+\frac{\cos1-1}{2\sin1}<S_m<\frac{\cos1+3}{2\sin1}.
+\]
+Se obține concluzia din curs:
+\[
+\boxed{\displaystyle\sum_{m=1}^{\infty}\frac{\sin m}{m}
+\text{ este convergentă}.}
+\]
+
+\subsection{Produsul a două serii}
+
+În continuare sunt scrise seriile
+\[
+\sum_{m=0}^{\infty}a_m=a_0+a_1+\cdots,
+\qquad
+\sum_{m=0}^{\infty}b_m=b_0+b_1+\cdots,
+\]
+urmate de întrebarea
+\[
+\sum_{m=0}^{\infty}c_m=\,?
+\]
+și de formula
+\[
+c_m=\sum_{k=0}^{m}a_kb_{m-k}.
+\]
+
+\subsection{Șiruri și serii de funcții: primele exemple}
+
+Sunt considerate șirurile de funcții
+\[
+f_m(x)=\frac{x^2}{m},\qquad
+g_m(x)=\frac{\sin(mx)}{m}.
+\]
+
+\noindent\textbf{Primul exemplu.}
+Fie $x\in\R$. Atunci
+\[
+\lim_{m\to\infty}f_m(x)=\lim_{m\to\infty}\frac{x^2}{m}=0=f(x).
+\]
+În curs este notată convergența \emph{punctuală}:
+\[
+\begin{gathered}
+\forall x\in\R,\quad\forall\varepsilon>0,\quad
+\exists m_0\in\N\quad\text{astfel încât}\\
+\forall m>m_0,\quad m\in\N:
+\quad |f_m(x)-f(x)|<\varepsilon.
+\end{gathered}
+\]
+Pentru $x=10$, $\varepsilon=1/10$:
+\[
+\left|\frac{100}{m}-0\right|<\frac1{10},\qquad m_0=1001.
+\]
+
+\medskip\noindent\textbf{Al doilea exemplu.}
+\[
+\lim_{m\to\infty}g_m(x)
+=\lim_{m\to\infty}\frac{\sin(mx)}m=0=g(x).
+\]
+În curs este notată convergența \emph{uniformă}.
+Tot aici apare expresia
+\[
+\sum_{m=1}^{\infty}\bigl(a_m\sin(mx)+b_m\cos(mx)\bigr),
+\qquad\text{serie Fourier}.
+\]
+Pentru $x=10$, $\varepsilon=1/10$:
+\[
+\left|\frac{\sin(10m)}m-0\right|<\frac1{10},
+\qquad m_0=10\quad\bigl(\sin(10m)<1\bigr).
+\]
+\note{Paranteza $\sin(10m)<1$ este redată ca în curs; ea apare fără
+modul. Nu a fost înlocuită cu o altă estimare.}
+
+\medskip\noindent\textbf{Continuarea exemplelor.}
+Pentru primul șir, dacă $x=20$, $\varepsilon=1/10$:
+\[
+\left|\frac{400}{m}-0\right|<\frac1{10},\qquad m_0=4001.
+\]
+Pentru al doilea șir, dacă $x=20$, $\varepsilon=1/10$:
+\[
+\left|\frac{\sin(20m)}m-0\right|<\frac1{10},\qquad m_0=10.
+\]
+
+\subsection{Convergență punctuală și convergență uniformă}
+
+\begin{definition}[Convergență punctuală]
+Fie $(f_m)_{m\ge1}$ un șir de funcții. Spunem că $(f_m)$ converge
+punctual la o funcție $f$ dacă
+\[
+\begin{gathered}
+\forall x\in D,\quad\forall\varepsilon>0,\quad\exists m_0\in\N,
+\quad m_0=m_0(x,\varepsilon),\\
+\forall m\ge m_0:\quad |f_m(x)-f(x)|<\varepsilon.
+\end{gathered}
+\]
+\end{definition}
+
+\noindent\textbf{Observație.} $f_m,f\colon D\to\R$ au domeniul de
+definiție comun.
+
+\begin{definition}[Convergență uniformă]
+Spunem că șirul $(f_m)$ converge uniform la o funcție $f$ dacă
+\[
+\begin{gathered}
+\forall\varepsilon>0,\quad\exists m_0\in\N,
+\quad m_0=m_0(\varepsilon),\\
+\forall m\ge m_0,\quad\forall x\in D:\quad
+|f_m(x)-f(x)|<\varepsilon.
+\end{gathered}
+\]
+\end{definition}
+
+\note{Corectură aprobată: în cele două definiții din curs lipsește
+cuantificatorul referitor la indicii ulteriori lui $m_0$.
+A fost explicitat prin $\forall m\ge m_0$.}
+
+\noindent\textbf{C.P.} Fie $x\in D$. Calculăm
+\[
+\lim_{m\to\infty}f_m(x)=\,?
+\qquad
+\lim_{m\to\infty}f_m(x)=f(x).
+\]
+
+\medskip\noindent\textbf{Teoremă.}
+Dacă $(f_m)$ converge uniform, atunci $(f_m)$ converge și punctual.
+
+\medskip\noindent\textbf{C.U.}
+\[
+\begin{gathered}
+\forall\varepsilon>0,\quad\exists m_0\in\N
+\quad\text{astfel încât}\quad\forall m>m_0:\\
+|f_m(x)-f(x)|<\varepsilon,\qquad\forall x\in D.
+\end{gathered}
+\]
+
+\subsection{Majorant, supremum, minorant, infimum}
+
+Considerăm mulțimea
+\[
+A=[0,1).
+\]
+Numărul $M$ este \emph{majorant} pentru $A$ dacă
+\[
+M\ge a,\qquad\forall a\in A.
+\]
+Mulțimea majoranților este
+\[
+\mathcal M=[1,\infty).
+\]
+Cel mai mic majorant se numește \emph{supremum} ($\sup$).
+\[
+\sup A=1.
+\]
+Dacă $\sup A\in A$, atunci $\sup A$ se numește maximul lui $A$
+($\max A$).
+
+\medskip
+Numărul $m$ este \emph{minorant} pentru $A$ dacă
+\[
+m\le a,\qquad\forall a\in A.
+\]
+Mulțimea minoranților este
+\[
+\mathfrak m=(-\infty,0].
+\]
+Cel mai mare minorant se numește \emph{infimum} ($\inf$).
+\[
+\inf A=0.
+\]
+Dacă $\inf A\in A$, atunci $\inf A$ se numește minimul lui $A$
+($\min A$).
+
+\subsection{Criteriul cu supremum pentru convergența uniformă}
+
+În curs este notată cantitatea
+\[
+\underbrace{\sup_{x\in D}|f_m(x)-f(x)|}_{a_m}<\varepsilon,
+\]
+apoi condiția
+\[
+\forall\varepsilon>0,\quad\exists m_0\in\N
+\quad\text{astfel încât}\quad\forall m\ge m_0:\quad a_m<\varepsilon,
+\]
+care înseamnă că $a_m\to0$.
+
+\note{Precizare aprobată: pentru un $\varepsilon$ fix, din
+$|f_m(x)-f(x)|<\varepsilon$ pentru fiecare $x\in D$ rezultă numai
+$\sup_{x\in D}|f_m(x)-f(x)|\le\varepsilon$.
+Pentru a obține estimarea strictă afișată în curs, folosim în definiția
+convergenței uniforme $\varepsilon/2$ în loc de $\varepsilon$;
+atunci $a_m\le\varepsilon/2<\varepsilon$.}
+
+\medskip\noindent\textbf{Teoremă.}
+Șirul $(f_m)$ converge uniform la $f$ dacă
+\[
+\lim_{m\to\infty}\left(\sup_{x\in D}|f_m(x)-f(x)|\right)=0.
+\]
+
+\subsection{Exemplu: \texorpdfstring{$f_m(x)=\dfrac{x}{1+m^2x^2}$}{fm(x)=x/(1+m²x²)}}
+
+\begin{example}
+Fie șirul $(f_m)$, unde
+\[
+f_m\colon(0,\infty)\to\R,\qquad
+f_m(x)=\frac{x}{1+m^2x^2}.
+\]
+\end{example}
+
+\noindent\textbf{Convergența punctuală.}
+Fie $x\in(0,\infty)$. Avem
+\[
+\lim_{m\to\infty}f_m(x)
+=\lim_{m\to\infty}\frac{x}{1+m^2x^2}=0=f(x).
+\]
+Prin urmare,
+\[
+\begin{gathered}
+\forall x\in(0,\infty),\quad\forall\varepsilon>0,\quad
+\exists m_0\in\N\quad\text{astfel încât}\quad\forall m\ge m_0:\\
+|f_m(x)-f(x)|<\varepsilon.
+\end{gathered}
+\]
+
+\subsubsection{Metoda 1: calculul supremumului cu ajutorul derivatei}
+
+\begin{align*}
+\sup_{x\in D}|f_m(x)-f(x)|
+&=\sup_{x\in D}\left|\frac{x}{1+m^2x^2}\right|\\
+&=\sup_{x\in D}\frac{x}{1+m^2x^2}.
+\end{align*}
+Notăm, pentru $m$ fix,
+\[
+g(x)=\frac{x}{1+m^2x^2},\qquad g\colon(0,\infty)\to\R.
+\]
+Derivata este
+\[
+g'(x)=\frac{1+m^2x^2-2m^2x^2}{(1+m^2x^2)^2}
+=\frac{1-m^2x^2}{(1+m^2x^2)^2}.
+\]
+Rezolvăm
+\begin{gather*}
+g'(x)=0,\\
+-m^2x^2+1=0,\qquad m^2x^2=1,\\
+x^2=\frac1{m^2},\qquad x=\frac1m.
+\end{gather*}
+Tabelul de variație din curs este
+\[
+\renewcommand{\arraystretch}{1.5}
+\begin{array}{c|ccccc}
+x&0&&(1/m)&&\infty\\ \hline
+g'(x)&&+&0&-&\\ \hline
+g(x)&0&\nearrow&\dfrac1{2m}&\searrow&0
+\end{array}
+\]
+și
+\[
+g\!\left(\frac1m\right)=\frac1{2m}.
+\]
+Rezultă
+\[
+\lim_{m\to\infty}\sup_{x\in D}\frac{x}{1+m^2x^2}
+=\lim_{m\to\infty}\frac1{2m}=0.
+\]
+Așadar $(f_m)$ converge uniform.
+
+\subsubsection{Metoda 2: o estimare prin inegalitatea mediilor}
+
+\[
+\frac{1+m^2x^2}{2}\ge\sqrt{1\cdot m^2x^2},
+\qquad
+1+m^2x^2\ge2mx.
+\]
+De aici,
+\[
+\frac{x}{1+m^2x^2}\le\frac1{2m},
+\]
+deci, pentru $f(x)=0$,
+\[
+|f_m(x)-f(x)|\le\frac1{2m}\longrightarrow0.
+\]
+
+\note{Corectură aprobată: în prima inegalitate a metodei 2,
+cursul are semnul $>$. A fost înlocuit cu $\ge$, deoarece la
+$x=1/m$ se obține egalitate.}
