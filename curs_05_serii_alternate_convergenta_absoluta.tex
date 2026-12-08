@@ -1,0 +1,224 @@
+% Cursul 5 - 26 octombrie 2026.
+% Transcriere dupa cele trei fotografii ale notitelor unei colege/unui coleg.
+% Ordinea materialului este cea din fotografii.
+% Corecturi aprobate de Silvia: exponentul din contraexemplul de la Leibniz
+% si semnul inegalitatii triunghiului. Ambele sunt semnalate in text.
+% Nu au fost adaugate demonstratii sau rezolvari absente din fotografii.
+% Notatia indicilor de sumare a fost uniformizata: n pentru limita superioara,
+% m pentru limita inferioara generala din formula lui Abel.
+% Foloseste preambulul si macrocomenzile din main.tex.
+% Verificare de referinta: Alexandru Negrescu, Calcul diferential.
+% O abordare prietenoasa, editia a II-a, 2019, pp. 36, 38-39, 42-43.
+% Cartea a fost consultata pentru verificare, fara a importa material suplimentar.
+
+\section{Serii numerice: serii alternate și convergență absolută}
+\noindent\textit{Cursul 5 --- 26 octombrie 2026.}
+
+\subsection{Criteriul lui Leibniz}
+
+\noindent\textbf{Criteriul lui Leibniz.}
+Fie $(a_n)$ un șir de numere reale descrescător la $0$.
+Atunci seria
+\[
+\sum_{n=1}^{\infty}(-1)^n a_n
+\]
+este convergentă.
+
+\begin{example}[Temă]
+Să se studieze seria
+\[
+\sum_{n=1}^{\infty}\sin\!\left(\pi\sqrt{n^2+1}\right).
+\]
+\end{example}
+
+\noindent\textbf{Observație.} Reciproca nu este obligatoriu adevărată.
+\par\smallskip\noindent\textbf{Contraexemplu:}
+\[
+\frac12-\frac13+\frac1{2^2}-\frac1{3^2}
++\frac1{2^3}-\frac1{3^3}+\cdots.
+\]
+\note{Corectură aprobată: în fotografie, primul termen negativ cu exponent
+pare scris $-1/3^3$, urmat mai târziu tot de $-1/3^3$.
+Am redat aici succesiunea $-1/3^2$, apoi $-1/3^3$.}
+
+\subsection{Serii cu termeni oarecare}
+
+\begin{definition}[Convergență absolută]
+Spunem că seria $\sum a_n$ este \emph{absolut convergentă} dacă seria
+$\sum |a_n|$ converge.
+\end{definition}
+
+\begin{example}
+Considerăm seria
+\[
+\sum_{n=1}^{\infty}\frac{\sin n}{n^2},
+\qquad a_n=\frac{\sin n}{n^2}.
+\]
+Avem
+\[
+|a_n|=\left|\frac{\sin n}{n^2}\right|,
+\qquad
+\left|\frac{\sin n}{n^2}\right|<\frac1{n^2}.
+\]
+Prin comparație,
+\[
+\sum_{n=1}^{\infty}\left|\frac{\sin n}{n^2}\right|
+<\sum_{n=1}^{\infty}\frac1{n^2},
+\qquad\text{seria din dreapta fiind convergentă}.
+\]
+Rezultă că $\sum_{n=1}^{\infty}|a_n|$ este convergentă, deci
+$\sum_{n=1}^{\infty}a_n$ este absolut convergentă.
+\end{example}
+
+\noindent\textbf{Observații.}
+\begin{itemize}
+\item $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{n}$ este convergentă,
+dar nu este absolut convergentă.
+\item $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}$ este convergentă
+și este și absolut convergentă.
+\item $\displaystyle\sum_{n=1}^{\infty}(-1)^n$ este divergentă și nu este
+nici absolut convergentă.
+\end{itemize}
+
+\subsubsection{Convergența absolută implică convergența}
+
+\noindent\textbf{Teoremă.}
+Dacă seria $\sum_{n=1}^{\infty}a_n$ este absolut convergentă, atunci
+seria $\sum_{n=1}^{\infty}a_n$ este și convergentă.
+
+\begin{proof}[Demonstrație (din notițe)]
+Din convergența absolută a seriei $\sum a_n$ rezultă convergența seriei
+$\sum |a_n|$. Așadar șirul
+\[
+t_n=|a_1|+|a_2|+\cdots+|a_n|
+\]
+este convergent, deci este un șir Cauchy.
+În notițe se scrie
+\[
+|t_{n+p}-t_n|<\varepsilon,
+\]
+adică
+\[
+|a_{n+1}|+|a_{n+2}|+\cdots+|a_{n+p}|<\varepsilon.
+\]
+Prin inegalitatea triunghiului,
+\[
+\begin{aligned}
+|a_{n+1}+a_{n+2}+\cdots+a_{n+p}|
+&\le |a_{n+1}|+|a_{n+2}|+\cdots+|a_{n+p}|\\
+&<\varepsilon.
+\end{aligned}
+\]
+Prin urmare,
+\[
+|S_{n+p}-S_n|<\varepsilon.
+\]
+Șirul $(S_n)$ al sumelor parțiale este Cauchy, deci convergent.
+Rezultă că seria $\sum_{n=1}^{\infty}a_n$ este convergentă.
+\end{proof}
+
+\note{Corectură aprobată: în fotografie, inegalitatea triunghiului este
+scrisă cu $<$. Semnul corect este $\le$, deoarece poate exista egalitate.
+Inegalitatea finală cu $\varepsilon$ rămâne strictă.}
+
+\subsubsection{Serii semiconvergente}
+
+\begin{definition}[Semiconvergență]
+Dacă seria $\sum_{n=1}^{\infty}a_n$ este convergentă, dar nu este absolut
+convergentă, atunci o numim \emph{semiconvergentă}.
+\end{definition}
+
+\begin{example}
+\[
+\sum_{n=1}^{\infty}\frac{(-1)^n}{n}.
+\]
+\end{example}
+
+\subsection{Rearanjarea termenilor unei serii}
+
+\noindent\textbf{Teorema lui Riemann.}
+Fie $\sum_{n=1}^{\infty}a_n$ o serie semiconvergentă.
+Pentru orice $S\in\R$ există o permutare $\sigma$ a mulțimii numerelor
+naturale, $\sigma\colon\N\to\N$, astfel încât
+\[
+S=\sum_{n=1}^{\infty}a_{\sigma(n)}.
+\]
+\note{Notația din fotografie este păstrată: seria începe la $n=1$, dar
+permutarea este scrisă $\N\to\N$. Dacă $\N$ include $0$, aceste convenții
+de indexare trebuie armonizate; enunțul din carte folosește serii indexate
+de la $0$. Nu am schimbat aici mulțimea indicilor.}
+
+\medskip\noindent\textbf{Teorema lui Dirichlet.}
+Prin rearanjarea termenilor unei serii absolut convergente se obține tot
+o serie absolut convergentă, cu aceeași sumă ca cea inițială.
+
+\subsection{Formula de sumare a lui Abel}
+
+\noindent În notițe este dat următorul calcul:
+\begin{align*}
+\sum_{k=m}^{n}a_kb_k
+&=\sum_{k=m}^{n}(S_k-S_{k-1})b_k\\
+&=\sum_{k=m}^{n}S_kb_k-\sum_{k=m}^{n}S_{k-1}b_k\\
+&=\sum_{k=m}^{n}S_kb_k-\sum_{k=m-1}^{n-1}S_kb_{k+1}\\
+&=\sum_{k=m}^{n}S_kb_k
+  -\left(\sum_{k=m}^{n}S_kb_{k+1}
+  +S_{m-1}b_m-S_nb_{n+1}\right)\\
+&=-S_{m-1}b_m+S_nb_{n+1}
+  +\sum_{k=m}^{n}S_k(b_k-b_{k+1})\\
+&=\sum_{k=m}^{n}S_k(b_k-b_{k+1})
+  +S_nb_{n+1}-S_{m-1}b_m.
+\end{align*}
+
+\subsection{Criteriul lui Dirichlet}
+
+\noindent\textbf{Criteriul lui Dirichlet.}
+Fie $(a_n)$ și $(b_n)$ două șiruri astfel încât:
+\begin{enumerate}[label=(\arabic*)]
+\item Seria $\displaystyle\sum_{n=1}^{\infty}a_n$ are șirul sumelor
+parțiale mărginit:
+\[
+\exists M>0\quad\text{astfel încât}\quad
+|S_n|\le M,\qquad\forall n\in\N.
+\]
+\item Șirul $(b_n)$ este descrescător și
+\[
+\lim_{n\to\infty}b_n=0.
+\]
+\end{enumerate}
+Atunci seria
+\[
+\sum_{n=1}^{\infty}a_nb_n
+\]
+este convergentă.
+
+\newpage
+\begin{proof}[Demonstrație (din notițe)]
+Din formula lui Abel,
+\[
+\sum_{k=1}^{n}a_kb_k
+=\underbrace{\sum_{k=1}^{n}S_k(b_k-b_{k+1})}_{\text{convergent}}
++\underbrace{S_nb_{n+1}}_{\longrightarrow\,0}.
+\]
+Pentru primul termen, în notițe se estimează:
+\begin{align*}
+\sum_{k=1}^{n}|S_k|\,|b_k-b_{k+1}|
+&=\sum_{k=1}^{n}|S_k|(b_k-b_{k+1})\\
+&\le M\sum_{k=1}^{n}(b_k-b_{k+1})\\
+&=M(b_1-b_{n+1})\\
+&\le Mb_1.
+\end{align*}
+Ultimele două concluzii sunt notate în fotografie astfel:
+\[
+\sum_{k=1}^{n}|S_k|\,|b_k-b_{k+1}|
+\qquad\text{convergentă},
+\]
+\[
+\sum_{k=1}^{n}S_k(b_k-b_{k+1})
+\qquad\text{absolut convergentă (convergentă)}.
+\]
+\end{proof}
+
+\note{În ultimele două rânduri ale demonstrației, fotografia folosește
+sume finite, cu limita superioară $n$, urmate de calificativele
+„convergentă” și „absolut convergentă”. Formularea prescurtată a fost
+păstrată aici, fără o completare a demonstrației.}
