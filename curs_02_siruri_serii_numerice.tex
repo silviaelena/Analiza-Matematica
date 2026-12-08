@@ -1,0 +1,384 @@
+% Curs 2 — 13 octombrie 2026
+% Fișier inclus din main.tex; nu adăugați preambul.
+% Transcriere după notițele manuscrise. Întrebările rămân în comentarii.
+% Formatare aliniată cu cursurile 0 și 1.
+
+\section{Șiruri convergente și șiruri Cauchy}
+
+\textit{Diferență importantă.} Șiruri Cauchy.
+
+\textit{TODO din notițe:} definiția convergenței (în computer science,
+grafuri etc.).
+
+\textit{Observație din notițe:} știm că orice șir monoton și mărginit
+este convergent, însă reciproca nu este adevărată.
+
+\subsection{Convergența unui șir}
+
+Șirul $(x_n)_{n\geq 1}$ converge la $l\in\R$ dacă
+\[
+  \forall\varepsilon>0,\quad \exists n_\varepsilon\quad\text{astfel încât}
+  \quad\forall n>n_\varepsilon,\quad |x_n-l|<\varepsilon.
+\]
+\textit{(De la clasa a XI-a.)}
+
+\begin{example}
+\[
+  a_n=\frac{\sin 1}{2^1}+\frac{\sin 2}{2^2}
+  +\frac{\sin 3}{2^3}+\cdots+\frac{\sin n}{2^n}.
+\]
+Diferența a doi termeni:
+\[
+  \frac{\sin(n+1)}{2^{n+1}}.
+\]
+Nu știm semnul, depinde de cadrane; nu este monoton.
+\end{example}
+
+\textit{Reminder:} inegalitatea triunghiului (cu module)
+$\to$ pentru măsurări.
+
+\begin{example}
+\[
+  1-\frac12+\frac13-\frac14+\frac15-\frac16+\frac17-\frac18-\cdots.
+\]
+\end{example}
+
+\subsection{Definiția șirului Cauchy}
+
+\begin{definition}[Șir Cauchy]
+Spunem că un șir de numere din $\R$, $(x_n)_{n\in\N}$,
+este \emph{șir Cauchy} dacă
+\[
+  \forall\varepsilon>0\quad \exists\text{ un rang }n_\varepsilon
+  \quad\text{a.î.}\quad \forall m,n\geq n_\varepsilon,
+  \quad |x_m-x_n|<\varepsilon.
+\]
+\end{definition}
+
+Practic, dacă distanța dintre doi termeni devine din ce în ce mai mică
+$\Rightarrow$ șir Cauchy.
+
+\textit{Notație:} $m=n+p$.
+\[
+  \forall n\geq n_\varepsilon,\quad\forall p\geq0
+  \quad\Rightarrow\quad |x_{n+p}-x_n|<\varepsilon.
+\]
+
+\subsection{Criteriul Cauchy pentru șiruri reale}
+
+\noindent\textbf{Teoremă.} Fie $(x_n)$ un șir de numere din $\R$.
+Atunci
+\[
+  (x_n)\text{ convergent}\quad\Longleftrightarrow\quad
+  (x_n)\text{ șir Cauchy}.
+\]
+
+\noindent\textbf{Demonstrație.} Mai întâi „$\Rightarrow$” (direct).
+
+% Clarificare orală: pentru „dacă și numai dacă” se demonstrează
+% implicația directă (=>), apoi reciproca (<=).
+
+Presupunem $(x_n)$ convergent, adică există $l\in\R$ astfel încât
+$\lim_{n\to\infty}x_n=l$.
+Trebuie să demonstrăm că este Cauchy:
+\[
+\begin{aligned}
+  |x_m-x_n|
+    &=|x_m-l+l-x_n|\\
+    &\leq |x_m-l|+|l-x_n|\\
+    &<2\varepsilon.
+\end{aligned}
+\]
+Rezultă că șirul este Cauchy.
+
+\medskip
+\noindent\textbf{Reciproca „$\Leftarrow$”.}
+Știm că $(x_n)$ este Cauchy și demonstrăm că este convergent.
+
+\paragraph{(i) Demonstrăm că șirul este mărginit.}
+
+\textit{Observație personală:} „Șirul Cauchy se încalecă unul peste
+altul, un fel de folding.”
+
+Repetăm definiția:
+\[
+  \forall\varepsilon>0\quad \exists n_\varepsilon\ \text{a.î.}\quad
+  \forall m,n\geq n_\varepsilon:\quad |x_m-x_n|<\varepsilon.
+\]
+Alegem $\varepsilon=1$. Atunci, pentru orice $m,n\geq n_1$,
+\[
+  |x_m-x_n|<1.
+\]
+% TODO din manuscris: epsilon in N*?
+
+Fixăm $n=n_1$. Pentru orice $m\geq n_1$,
+\[
+\begin{aligned}
+  |x_m-x_{n_1}|&<1,\\
+  -1&<x_m-x_{n_1}<1,\\
+  x_{n_1}-1&<x_m<x_{n_1}+1.
+\end{aligned}
+\]
+Deci $x_m$ este într-un interval fixat $\Rightarrow$ mărginit.
+
+\paragraph{(ii) Trebuie să demonstrăm convergența.}
+
+Dintr-un șir mărginit pot extrage un șir convergent.
+
+\textit{TODO din notițe:} metoda bisecției de la MN.
+
+\textit{Schița intervalelor:} $a,\ \dfrac{a+b}{2},\ b$.
+Există cel puțin un interval în care avem o infinitate de termeni;
+încă o dată $/2$, încă o dată $/2$, $\ldots$
+
+Metoda intervalelor (înjumătățire --- tot tăiem în două și se
+micșorează intervalul; undeva va fi un punct comun --- limită).
+
+$\to$ Bolzano--Weierstrass.
+
+Rezultă că orice șir mărginit admite un subșir convergent.
+
+\begin{example}
+\[
+  x^3+x-1=0.
+\]
+% DE ÎNTREBAT PROFESORUL: verificați polinomul și semnele.
+\[
+  f(0)>0\ \text{(?)},\qquad
+  f(1)<0\ \text{(?)}
+  \quad\Rightarrow\quad \text{soluție în }(0,1).
+\]
+$f(1/2)<0$ și tot așa.
+\end{example}
+
+% Semnele din notițe nu corespund polinomului scris;
+% păstrate pentru verificare cu profesorul, fără corectare tacită.
+\textit{TODO:} mai încolo vom vedea și metoda tangentelor.
+
+\subsection{Subșirul convergent}
+
+Notația indicilor unui subșir:
+\[
+  x_{n_1},\ x_{n_2},\ x_{n_3},\ldots,
+  \qquad n_1,n_2,n_3\in\{1,2,3,\ldots\},
+\]
+\[
+  (x_{n_k})_k:\quad x_{n_1},x_{n_2},x_{n_3},\ldots
+\]
+Contorul este $k$, nu $n$.
+
+Știm că există
+\[
+  \lim_{k\to\infty}x_{n_k}=l\in\R.
+\]
+Vrem să arătăm că și $(x_n)\to l$.
+Știm doar că $x_{n_k}\to l$:
+\[
+\begin{aligned}
+  |x_n-l|
+    &=|x_n-x_{n_k}+x_{n_k}-l|\\
+    &\leq |x_n-x_{n_k}|+|x_{n_k}-l|\\
+    &<2\varepsilon.
+\end{aligned}
+\]
+Primul termen: șir Cauchy; al doilea: $<\varepsilon$.
+
+\section{Spațiu metric complet}
+
+Acum se introduce Cauchy.
+\textit{TODO din notițe:} cum?
+
+Distanțe: Hamming, Hausdorff, distanța euclidiană (geodezic).
+
+\textit{Adnotare:} distanțe aeriene (geodeze); cercul în centrul
+sferei care conține și sursa, și destinația. Exemplu: distanța Vincenty.
+
+Spațiu metric = spațiu înzestrat cu o distanță.
+
+\[
+  \text{Spațiu metric}+\text{Cauchy}
+  \quad\Longrightarrow\quad\text{SPAȚIU METRIC COMPLET}.
+\]
+
+Contraexemplu: $\Q$ (spațiu), $|x-y|$ (metrică).
+
+Șir Cauchy $\Longrightarrow$ șir convergent.
+
+\textit{Întrebare din notițe:} „$(p\Rightarrow q)$ negat --- ce înseamnă?”
+
+\textit{Răspuns notat:} „$p$ implică non-$q$”.
+% DE VERIFICAT CU PROFESORUL: negarea lui p=>q este p si non-q,
+% nu p=>non-q. Nu modificăm formularea din notițe.
+
+$\to$ Dacă Cauchy pe $\R$, e Cauchy și pe $\Q$.
+% DE VERIFICAT: păstrat ca în notițe, fără corecție.
+
+\section{Serii numerice}
+
+Prin logaritmare, produsele devin serii.
+
+\textit{Adnotări:} conversie $(0,1)\to(-\infty,0)$;
+„îți face un fel de zoom out sau augmentare”.
+% DE VERIFICAT: încă o adnotare despre probabilități pe pagina 7.
+
+\subsection{Exemplul unei serii geometrice}
+
+\[
+  \frac12+\frac1{2^2}+\frac1{2^3}+\frac1{2^4}+\cdots=1,
+\]
+\[
+  \sum_{n=1}^{\infty}\frac1{2^n}=1.
+\]
+
+Sume parțiale:
+\[
+  \frac12,\qquad \frac12+\frac1{2^2},\qquad
+  \frac12+\frac1{2^2}+\frac1{2^3},\qquad\ldots
+\]
+\[
+  0{,}5,\qquad 0{,}75,\qquad 0{,}875,\qquad\ldots\longrightarrow 1.
+\]
+\[
+  \boxed{\sum_{n=1}^{\infty}\frac1{2^n}
+    =\lim_{n\to\infty}\left(\frac12+\frac1{2^2}+\cdots+\frac1{2^n}\right).}
+\]
+
+\subsection{Serii și sume parțiale}
+
+Fie $(a_n)_{n\geq1}$. Atunci
+\[
+  \sum_{n=1}^{\infty}a_n
+    =\lim_{n\to\infty}(a_1+a_2+\cdots+a_n),
+\]
+atunci când limita există.
+
+$(s_n)$ = șirul sumelor parțiale:
+\[
+  \boxed{\sum_{n=1}^{\infty}a_n=\lim_{n\to\infty}s_n.}
+\]
+\textbf{$a_n\neq s_n$!!!}
+
+Se face un transfer de convergență de la șir la serie.
+
+\begin{definition}[Convergența și divergența unei serii]
+Spunem că $\displaystyle\sum_{n=1}^{\infty}a_n$ este convergentă (C)
+dacă șirul $(s_n)$ este convergent.
+
+Spunem că $\displaystyle\sum_{n=1}^{\infty}a_n$ este divergentă (D)
+dacă șirul $(s_n)$ este divergent.
+\end{definition}
+
+\subsection{Exemple de serii convergente și divergente}
+
+\begin{example}[Serii convergente (C)]
+\[
+  \sum_{n=1}^{\infty}0,\qquad
+  \sum_{n=1}^{\infty}\frac1{2^n}=1,\qquad
+  \sum_{n=1}^{\infty}\frac1{n^2}
+    =\text{(Euler) }\frac{\pi^2}{6}.
+\]
+Ultima: găsim demonstrația în cartea profesorului,
+folosind relațiile Viète.
+\end{example}
+
+\begin{example}[Serii divergente (D)]
+\[
+  \sum_{n=1}^{\infty}1
+  \qquad\text{(sau orice constantă nenulă)}.
+\]
+\[
+  \sum_{n=1}^{\infty}(-1)^{n+1}
+  =\lim_{n\to\infty}\bigl(1-1+1-1+\cdots+(-1)^{n+1}\bigr)
+  \quad\to\quad 1\text{ sau }0.
+\]
+\end{example}
+% Clarificare utilizator: seria cu (-1)^(n+1) este divergentă;
+% expresia limită/sume parțiale cere verificare literală.
+
+\begin{example}[Seria armonică (D)]
+\[
+  \sum_{n=1}^{\infty}\frac1n
+    =1+\frac12+\frac13+\frac14+\cdots+\frac1n+\cdots.
+\]
+$H_n$ (suma până la $n$).
+
+Grupări: $\frac13+\frac14$;
+$\frac15+\frac16+\frac17+\frac18$.
+\[
+  1+\frac12+2\cdot\frac14+4\cdot\frac18+\cdots
+  =1+\frac12+\frac12+\cdots=\infty.
+\]
+\[
+  \Rightarrow\quad\sum_{n=1}^{\infty}\frac1n=\infty
+  \quad\Rightarrow\quad (D).
+\]
+\end{example}
+
+\subsection{Serii Riemann}
+
+\textit{Definiție din notițe:}
+\[
+  \sum_{n=1}^{\infty}a_n\sim\sum_{n=1}^{\infty}b_n
+\]
+dacă ambele sunt (C) sau (D), au aceeași natură.
+% Titlul și definiția sunt păstrate după notițe; de verificat cu profesorul.
+
+\begin{example}
+\[
+  P(1)+P(2)+\cdots+P(n)=n^5,
+  \qquad P\left(\frac32\right)=?
+\]
+\[
+  P(1)+\cdots+P(n+1),\qquad
+  P(1)+\cdots+P(n).
+\]
+\[
+  P(n+1)=\ldots
+\]
+\end{example}
+% Exemplu schematic: termenul general se deduce din diferența sumelor
+% consecutive, apoi poate fi găsit P(3/2). Fără completări inventate.
+
+\subsection{Condiție necesară de convergență}
+
+\[
+  s_n=a_1+a_2+\cdots+a_n,
+\]
+\[
+  s_{n+1}=a_1+a_2+\cdots+a_n+a_{n+1},
+\]
+\[
+  s_{n+1}-s_n=a_{n+1}.
+\]
+Dacă $s_{n+1}\to l$ și $s_n\to l$, atunci $a_{n+1}\to0$.
+
+Dacă o serie este (C), termenul general tinde la $0$.
+
+\noindent\textbf{Teoremă.} Dacă
+\[
+  \sum_{n=1}^{\infty}a_n\quad(C),
+\]
+atunci $\displaystyle\lim_{n\to\infty}a_n=0$.
+
+Nu este foarte utilă în forma aceasta.
+Pe noi ne interesează să aflăm convergența seriei.
+
+Dacă $(a_n)$ este convergent cu $\lim a_n\neq0$ \textbf{sau}
+$(a_n)$ este divergent, atunci seria $\sum a_n$ este divergentă (D).
+
+\begin{example}
+\[
+  \sum_{n=0}^{\infty}\frac{4^n+5^n}{4^{n+1}+5^{n+1}},
+  \qquad a_n=\frac{4^n+5^n}{4^{n+1}+5^{n+1}}.
+\]
+\[
+\begin{aligned}
+  \lim_{n\to\infty}a_n
+    &=\lim_{n\to\infty}
+      \frac{5^n\bigl((\frac45)^n+1\bigr)}
+           {5^{n+1}\bigl((\frac45)^{n+1}+1\bigr)}\\
+    &=\boxed{\frac15}.
+\end{aligned}
+\]
+Termeni dominanți: $5^n$, $5^{n+1}$.
+\end{example}

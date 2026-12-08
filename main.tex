@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[provide=*,romanian]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\geometry{margin=2.45cm}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\setlist[itemize]{leftmargin=*,itemsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt}
+\newtheoremstyle{course}{8pt}{8pt}{\normalfont}{} {\bfseries}{.}{.5em}{}
+\theoremstyle{course}
+\newtheorem{definition}{Definiție}[section]
+\newtheorem{proposition}[definition]{Propoziție}
+\newtheorem{example}[definition]{Exemplu}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Nstar}{\mathbb N^{*}}
+\newcommand{\note}[1]{\par\smallskip\noindent\textcolor{blue!45!black}{\textbf{Notă de redactare.} #1}\par\smallskip}
+
+\title{Analiza Matematică}
+\author{Silvia Elena}
+\date{29 septembrie 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+\input{curs_00_multimi_numarabilitate}
+
+% Pentru cursul următor:
+% \clearpage
+\newpage
+\input{curs_01_multimi_numarabilitate}
+
+\newpage
+\input{curs_02_siruri_serii_numerice}
+
+\newpage
+\input{curs_03_serii_numerice}
+
+\newpage
+\input{Fisa_formule_BAC_ACS_pentru_main}
+\end{document}

@@ -1,0 +1,224 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{amsmath,amssymb,mathtools,multicol,array,geometry,xcolor,enumitem}
+\geometry{margin=1.42cm,top=1.25cm,bottom=1.3cm}
+\pagestyle{plain}
+\definecolor{navy}{HTML}{16324F}
+\definecolor{grayblue}{HTML}{EAF0F5}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}\setlength{\columnsep}{0.65cm}
+\newcommand{\sect}[1]{\par\vspace{4pt}\noindent\colorbox{grayblue}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}\bfseries #1}}\par\vspace{3pt}}
+\newcommand{\smallline}{\vspace{2pt}\hrule\vspace{3pt}}
+\newcommand{\head}[2]{\begin{center}{\Large\bfseries\color{navy} #1}\\[-1pt]{\small #2}\end{center}\vspace{-5pt}}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}\small
+\head{Fișă de formule -- BAC M\_mate-info / admitere ACS}{Derivare, integrare, trigonometrie \quad|\quad 4 pagini de recapitulare}
+\begin{multicols}{2}
+\sect{1. Conversii și valori trigonometrice}
+$180^\circ=\pi$ rad; $x^\circ=\dfrac{x\pi}{180}$ rad.\\
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{c|ccccc}
+$x$&$0$&$\pi/6$&$\pi/4$&$\pi/3$&$\pi/2$\\\hline
+$\sin x$&$0$&$1/2$&$\sqrt2/2$&$\sqrt3/2$&$1$\\
+$\cos x$&$1$&$\sqrt3/2$&$\sqrt2/2$&$1/2$&$0$\\
+$\tan x$&$0$&$1/\sqrt3$&$1$&$\sqrt3$&--
+\end{tabular}
+\sect{2. Identități fundamentale}
+\[\sin^2x+\cos^2x=1,\quad \tan x=\frac{\sin x}{\cos x}\]
+\[\cot x=\frac{\cos x}{\sin x},\qquad\tan x\cot x=1\]
+\[1+\tan^2x=\frac1{\cos^2x},\quad 1+\cot^2x=\frac1{\sin^2x}\]
+\textit{Domenii:} $\tan x$ cere $\cos x\ne0$; $\cot x$ cere $\sin x\ne0$.
+\sect{3. Paritate, periodicitate, unghiuri asociate}
+\[\sin(-x)=-\sin x,\quad\cos(-x)=\cos x\]
+\[\tan(-x)=-\tan x,\quad\cot(-x)=-\cot x\]
+\[\sin(x+2\pi)=\sin x,\quad \cos(x+2\pi)=\cos x\]
+\[\tan(x+\pi)=\tan x,\quad\cot(x+\pi)=\cot x\]
+\[\sin(\pi-x)=\sin x,\quad\cos(\pi-x)=-\cos x\]
+\[\sin(\tfrac\pi2-x)=\cos x,\quad\cos(\tfrac\pi2-x)=\sin x\]
+\sect{4. Adunare, scădere, unghi dublu}
+\[\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b\]
+\[\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b\]
+\[\tan(a\pm b)=\frac{\tan a\pm\tan b}{1\mp\tan a\tan b}\]
+\[\sin2x=2\sin x\cos x\]
+\[\cos2x=\cos^2x-\sin^2x=1-2\sin^2x=2\cos^2x-1\]
+\[\tan2x=\frac{2\tan x}{1-\tan^2x}\]
+\sect{5. Reducerea puterilor; sumă-produs}
+\[\sin^2x=\frac{1-\cos2x}{2},\quad\cos^2x=\frac{1+\cos2x}{2}\]
+\[\sin a+\sin b=2\sin\frac{a+b}{2}\cos\frac{a-b}{2}\]
+\[\sin a-\sin b=2\cos\frac{a+b}{2}\sin\frac{a-b}{2}\]
+\[\cos a+\cos b=2\cos\frac{a+b}{2}\cos\frac{a-b}{2}\]
+\[\cos a-\cos b=-2\sin\frac{a+b}{2}\sin\frac{a-b}{2}\]
+\sect{6. Ecuații trigonometrice uzuale}
+\[\sin x=\sin a\iff\begin{cases}x=a+2k\pi\\x=\pi-a+2k\pi\end{cases}\]
+\[\cos x=\cos a\iff x=2k\pi\pm a\]
+\[\tan x=\tan a\iff x=a+k\pi\quad(k\in\mathbb Z)\]
+\sect{7. Limita trigonometrică de bază}
+\[\boxed{\lim_{x\to0}\frac{\sin x}{x}=1}\qquad\boxed{\lim_{x\to0}\frac{\tan x}{x}=1}\]
+\end{multicols}
+\newpage
+\head{Derivate: tabel și reguli}{Notație: $f'(x)=\dfrac{\dd f}{\dd x}$; se presupune că expresiile sunt definite}
+\begin{multicols}{2}
+\sect{1. Derivate elementare}
+\begin{align*}
+(c)'&=0 &(x)'&=1\\
+(x^n)'&=nx^{n-1} &(x^\alpha)'&=\alpha x^{\alpha-1}\\
+(1/x)'&=-1/x^2 &(\sqrt x)'&=1/(2\sqrt x)\\
+(e^x)'&=e^x &(a^x)'&=a^x\ln a\\
+(\ln x)'&=1/x &(\ln|x|)'&=1/x\\
+(\log_a x)'&=1/(x\ln a) &&
+\end{align*}
+Pentru $a>0$, $a\ne1$; puteri reale: uzual $x>0$.
+\sect{2. Derivate trigonometrice}
+\begin{align*}
+(\sin x)'&=\cos x &(\cos x)'&=-\sin x\\
+(\tan x)'&=1/\cos^2x &(\cot x)'&=-1/\sin^2x
+\end{align*}
+\sect{3. Derivate inverse trigonometrice}
+\begin{align*}
+(\arcsin x)'&=\frac1{\sqrt{1-x^2}}\\
+(\arccos x)'&=-\frac1{\sqrt{1-x^2}}\\
+(\arctan x)'&=\frac1{1+x^2}\\
+(\operatorname{arccot}x)'&=-\frac1{1+x^2}
+\end{align*}
+Primele două formule: $|x|<1$.
+\sect{4. Reguli de derivare}
+Pentru funcții derivabile $u=u(x)$, $v=v(x)$:
+\begin{align*}
+(cu)'&=cu'\\
+(u\pm v)'&=u'\pm v'\\
+(uv)'&=u'v+uv'\\
+\left(\frac uv\right)'&=\frac{u'v-uv'}{v^2},\quad v\ne0\\
+(f\circ g)'(x)&=f'(g(x))g'(x)
+\end{align*}
+\sect{5. Formule cu funcții compuse}
+\begin{align*}
+(u^\alpha)'&=\alpha u^{\alpha-1}u'\\
+(e^u)'&=e^uu'\\
+(a^u)'&=a^u\ln(a)u'\\
+(\ln|u|)'&=u'/u\\
+(\sin u)'&=\cos(u)u'\\
+(\cos u)'&=-\sin(u)u'\\
+(\tan u)'&=u'/\cos^2u\\
+(\sqrt u)'&=u'/(2\sqrt u)
+\end{align*}
+\sect{6. Derivare logaritmică}
+Pentru $y=u(x)^{v(x)}$ cu $u>0$:
+\[\boxed{y'=u^v\left(v'\ln u+v\frac{u'}u\right)}\]
+\sect{7. Derivata și studiul funcției}
+\[f'(x)>0\Rightarrow f\text{ strict crescătoare (pe interval)}\]
+\[f'(x)<0\Rightarrow f\text{ strict descrescătoare (pe interval)}\]
+\[f''(x)>0\Rightarrow f\text{ convexă (pe interval)}\]
+Punctele candidate de extrem includ $f'(x)=0$ și punctele unde $f'$ nu există (dar $f$ este definită).
+\sect{8. Tangentă și normală}
+Tangenta în $x_0$:
+\[\boxed{y=f(x_0)+f'(x_0)(x-x_0)}\]
+Normala, dacă $f'(x_0)\ne0$:
+\[y=f(x_0)-\frac{1}{f'(x_0)}(x-x_0)\]
+\sect{9. Mini-exemple de verificare}
+\[\frac{\dd}{\dd x}\sin(3x^2)=6x\cos(3x^2)\]
+\[\frac{\dd}{\dd x}\ln(1+x^2)=\frac{2x}{1+x^2}\]
+\[\frac{\dd}{\dd x}(x^2e^x)=e^x(x^2+2x)\]
+\end{multicols}
+\newpage
+\head{Primitive și integrale uzuale}{O primitivă $F$ a lui $f$ satisface $F'=f$. În integralele nedefinite: $+C$.}
+\begin{multicols}{2}
+\sect{1. Puteri, logaritmi, exponențiale}
+\begin{align*}
+\int x^n\,\dd x&=\frac{x^{n+1}}{n+1}+C,\quad n\ne-1\\
+\int\frac{\dd x}{x}&=\ln|x|+C\\
+\int\frac{\dd x}{ax+b}&=\frac1a\ln|ax+b|+C\\
+\int e^x\,\dd x&=e^x+C\\
+\int e^{ax+b}\,\dd x&=\frac{e^{ax+b}}a+C\\
+\int a^x\,\dd x&=\frac{a^x}{\ln a}+C\\
+\int\ln x\,\dd x&=x\ln x-x+C
+\end{align*}
+În formulele cu $a$ în numitor: $a\ne0$.
+\sect{2. Integrale trigonometrice}
+\begin{align*}
+\int\sin x\,\dd x&=-\cos x+C\\
+\int\cos x\,\dd x&=\sin x+C\\
+\int\frac{\dd x}{\cos^2x}&=\tan x+C\\
+\int\frac{\dd x}{\sin^2x}&=-\cot x+C\\
+\int\tan x\,\dd x&=-\ln|\cos x|+C\\
+\int\cot x\,\dd x&=\ln|\sin x|+C\\
+\int\sin^2x\,\dd x&=\frac x2-\frac{\sin2x}{4}+C\\
+\int\cos^2x\,\dd x&=\frac x2+\frac{\sin2x}{4}+C
+\end{align*}
+\sect{3. Integrale care duc la funcții inverse}
+\begin{align*}
+\int\frac{\dd x}{1+x^2}&=\arctan x+C\\
+\int\frac{\dd x}{\sqrt{1-x^2}}&=\arcsin x+C\\
+\int\frac{\dd x}{a^2+x^2}&=\frac1a\arctan\frac xa+C\quad (a>0)\\
+\int\frac{\dd x}{\sqrt{a^2-x^2}}&=\arcsin\frac xa+C\quad(a>0)
+\end{align*}
+\sect{4. Tipare compuse (regula substituției)}
+\begin{align*}
+\int u'u^n\,\dd x&=\frac{u^{n+1}}{n+1}+C,\ n\ne-1\\
+\int\frac{u'}u\,\dd x&=\ln|u|+C\\
+\int u'e^u\,\dd x&=e^u+C\\
+\int u'\cos u\,\dd x&=\sin u+C\\
+\int u'\sin u\,\dd x&=-\cos u+C\\
+\int\frac{u'}{1+u^2}\,\dd x&=\arctan u+C\\
+\int\frac{u'}{\sqrt{1-u^2}}\,\dd x&=\arcsin u+C
+\end{align*}
+\sect{5. Reguli generale}
+\[\int(af+bg)\,\dd x=a\int f\,\dd x+b\int g\,\dd x\]
+\[\int_a^b f(x)\,\dd x=F(b)-F(a)\quad(F'=f)\]
+\[\int_a^b f=-\int_b^a f,\qquad\int_a^c f=\int_a^b f+\int_b^c f\]
+\sect{6. Exemple scurte}
+\[\int\frac{2x}{1+x^2}\,\dd x=\ln(1+x^2)+C\]
+\[\int3\cos(3x)\,\dd x=\sin(3x)+C\]
+\[\int_0^1 2x\,\dd x=[x^2]_0^1=1\]
+\end{multicols}
+\newpage
+\head{Metode de integrare și aplicații}{Recunoașterea tiparului este la fel de importantă ca memorarea formulei.}
+\begin{multicols}{2}
+\sect{1. Schimbarea de variabilă}
+Dacă $t=g(x)$ și $\dd t=g'(x)\,\dd x$:
+\[\boxed{\int f(g(x))g'(x)\,\dd x=\int f(t)\,\dd t}\]
+Integrală definită: limitele se schimbă!
+\[\int_a^b f(g(x))g'(x)\,\dd x=\int_{g(a)}^{g(b)}f(t)\,\dd t\]
+Exemplu: $t=x^2+1$, $\dd t=2x\,\dd x$:
+\[\int\frac{2x}{x^2+1}\,\dd x=\ln(x^2+1)+C\]
+\sect{2. Integrarea prin părți}
+\[\boxed{\int u\,\dd v=uv-\int v\,\dd u}\]
+\[\boxed{\int_a^b uv'\,\dd x=[uv]_a^b-\int_a^b u'v\,\dd x}\]
+Exemplu: $u=x$, $\dd v=e^x\dd x$:
+\[\int xe^x\,\dd x=xe^x-\int e^x\,\dd x=e^x(x-1)+C\]
+\sect{3. Fracții raționale uzuale}
+Pentru $a\ne b$:
+\[\frac1{(x-a)(x-b)}=\frac1{a-b}\left(\frac1{x-a}-\frac1{x-b}\right)\]
+\[\int\frac{\dd x}{(x-a)(x-b)}=\frac1{a-b}\ln\left|\frac{x-a}{x-b}\right|+C\]
+Factor liniar repetat: integrați puterile $(x-a)^{-k}$ folosind formula puterilor. Pentru un polinom la numitor, întâi încercați factorizarea.
+\sect{4. Simetrii utile pentru integrale definite}
+Dacă $f$ este impară și integrabilă:
+\[\int_{-a}^{a}f(x)\,\dd x=0\]
+Dacă $f$ este pară și integrabilă:
+\[\int_{-a}^{a}f(x)\,\dd x=2\int_0^a f(x)\,\dd x\]
+\[\int_a^b f(x)\,\dd x=\int_a^b f(a+b-x)\,\dd x\]
+\sect{5. Aria între grafice și axa $Ox$}
+\[\text{Aria}=\int_a^b |f(x)|\,\dd x\]
+Aria dintre două grafice:
+\[\text{Aria}=\int_a^b |f(x)-g(x)|\,\dd x\]
+Dacă știți care grafic este deasupra, puteți elimina modulul corespunzător.
+\sect{6. Volumul solidului de rotație}
+La rotația în jurul axei $Ox$:
+\[\boxed{V=\pi\int_a^b f(x)^2\,\dd x}\]
+Pentru regiunea dintre două curbe, dacă raza exterioară este $R(x)$ și cea interioară $r(x)$:
+\[V=\pi\int_a^b\bigl(R(x)^2-r(x)^2\bigr)\,\dd x\]
+\sect{7. Verificări înainte de a încheia}
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item Verificați domeniul (logaritmi, radicali, numitori).
+\item La derivare: ați aplicat regula lanțului?
+\item La primitivă: ați adăugat $+C$?
+\item La substituție în integrală definită: ați schimbat limitele?
+\item Puteți verifica primitiva derivând răspunsul?
+\end{enumerate}
+\sect{8. Domeniul și convențiile}
+Toate identitățile se folosesc numai unde expresiile sunt definite. $C\in\mathbb R$ este o constantă arbitrară; $k\in\mathbb Z$ la soluțiile trigonometrice.
+\end{multicols}
+\vfill\footnotesize
+\smallline
+\textbf{Domeniu vizat:} recapitulare selectivă, nu programa completă de admitere. Verificată față de regulamentul UNSTPB de admitere 2026, Anexa XI, și programa de bacalaureat M\_mate-info. Surse: \texttt{admitere.pub.ro/docs/Regulament\_admitere\_licenta\_2026.pdf}; programa 2026, disponibilă prin Edupedu/Minister.
+\end{document}

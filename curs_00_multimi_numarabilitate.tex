@@ -1,0 +1,227 @@
+% Cursul 1: mulțimi, relații și numărabilitate
+% Fișier inclus din main.tex; nu adăugați un preambul aici.
+
+\noindent\textit{Convenție:} în aceste notițe, $\N=\{0,1,2,\ldots\}$ și
+$\Nstar=\{1,2,\ldots\}$.
+
+\section*{Introducere și anunțuri}
+\addcontentsline{toc}{section}{Introducere și anunțuri}
+
+\noindent\textbf{Vectorul.} În notițe: „vector $\rightarrow$ orice
+proprietate abstractă care respectă anumite proprietăți (axiome)”.
+\textit{Notă personală:} „Poți căuta o contradicție”; descrierea mi s-a
+părut foarte generală.
+
+\noindent\textbf{Anunțuri și trimiteri, în ordinea notițelor.}
+Se va recupera cursul din 28 septembrie.
+Marți, între 8 și 10 p.m., profesorul ține un alt curs de matematică
+la un centru de excelență.
+„Modelare și simulare” -- curs din anul II;
+\emph{Calculus} -- James Stewart.
+În marginea paginii apar „dimensiunea spațiului nul”,
+„bază în spațiul nul”
+și „curs de fractali” -- anul IV.
+
+\note{Formularea despre vector este păstrată din notițe. Definiția
+matematică precisă îl descrie ca element al unui spațiu vectorial;
+această clarificare nu este un citat din curs.}
+
+\section{Numărabilitate și mulțimi}
+
+Profesorul a scris lanțul de incluziuni
+\[
+  \N\subset\Z\subset\Q\subset\R
+\]
+și a menționat axiomele lui Peano (1889).
+
+Înainte de axiome, apare un desen al unei figuri cu o curbă obținută
+printr-un proces infinit. În notițe sunt menționate „aplicații:
+antene, rețelistică” și întrebarea despre încadrarea a cât mai multe
+segmente într-o arie finită.
+
+Profesorul a ilustrat apoi \emph{fulgul lui Koch}: se pornește de la
+un triunghi echilateral. La fiecare iterație,
+fiecare latură este împărțită în trei părți egale, iar treimea din mijloc
+este înlocuită cu celelalte două laturi ale unui mic triunghi echilateral.
+Procedura se repetă pentru toate segmentele nou formate. Figura rezultată
+are \emph{arie finită}, dar \emph{perimetru infinit}. Este un fractal
+cu autosimilaritate: „zoom in and you will see the zoomed out”.
+O aplicație menționată la curs este folosirea formelor fractale
+pentru antene de comunicații.
+
+\noindent\textit{În margine, notă personală fără context precizat:}
+„parte stabilă” și „închidere”.
+
+Apoi apar numerele naturale descrise cu ajutorul unei \emph{funcții
+succesor}: fiecărui $n\in\N$ îi corespunde un succesor $n'\in\N$.
+
+\begin{enumerate}[label=\textbf{A\arabic*.}]
+  \item $0\in\N$.
+  \item Dacă $n\in\N$, atunci $n'\in\N$.
+  \item $0$ nu este succesorul niciunui număr natural.
+  \item Funcția succesor este injectivă: $m'=n'$ implică $m=n$.
+  \item \textbf{Axioma inducției:} dacă $S\subseteq\N$, $0\in S$ și
+  $n\in S\Rightarrow n'\in S$ pentru orice $n\in\N$, atunci $S=\N$.
+\end{enumerate}
+
+\section{Produs cartezian și relații}
+
+\begin{definition}[Produs cartezian]
+Pentru două mulțimi $X$ și $Y$,
+\[
+ X\times Y=\{(x,y)\mid x\in X,\ y\in Y\}.
+\]
+\end{definition}
+
+\begin{definition}[Relație]
+O relație de la $X$ la $Y$ este o submulțime $R\subseteq X\times Y$.
+Când $X=Y$, spunem că $R$ este o relație pe $X$. Notațiile
+$(x,y)\in R$ și $xRy$ au același sens.
+\end{definition}
+
+În notițe, prima ilustrare este \emph{relația de divizibilitate}.
+
+\subsection{Relații de ordine}
+\begin{definition}
+O relație $R$ pe $X$ este o \emph{relație de ordine} dacă este:
+\begin{enumerate}[label=(\roman*)]
+  \item reflexivă: $\forall x\in X,\ xRx$;
+  \item antisimetrică: $xRy\land yRx\Rightarrow x=y$;
+  \item tranzitivă: $xRy\land yRz\Rightarrow xRz$.
+\end{enumerate}
+Ordinea este \emph{totală} dacă, în plus, oricare două elemente sunt
+comparabile: $\forall x,y\in X$, $xRy$ sau $yRx$. În caz contrar, ordinea
+poate fi \emph{parțială}.
+\end{definition}
+
+O mulțime pe care s-a definit o relație de ordine se numește
+\emph{mulțime ordonată}.
+
+\begin{example}
+Relația $\leq$ pe $\R$ este o ordine totală. Relația de divizibilitate
+pe $\Nstar$ este o ordine parțială: de exemplu, nici $2\mid 3$, nici
+$3\mid 2$.
+\end{example}
+
+\subsection{Relații de echivalență}
+\begin{definition}
+O relație $R$ pe $X$ este o \emph{relație de echivalență} dacă este:
+\begin{enumerate}[label=(\roman*)]
+  \item reflexivă: $xRx$;
+  \item simetrică: $xRy\Rightarrow yRx$;
+  \item tranzitivă: $xRy\land yRz\Rightarrow xRz$.
+\end{enumerate}
+\end{definition}
+
+Exemplele notate, în ordine, sunt egalitatea pe $\R$, congruența
+triunghiurilor, asemănarea triunghiurilor și congruența modulo $m$.
+Pentru $m\in\Nstar$,
+\[
+ x\equiv y\pmod m \quad\Longleftrightarrow\quad m\mid(x-y).
+\]
+De pildă, $2\cdot2\equiv1\pmod3$.
+
+\begin{definition}[Clasă de echivalență]
+Dacă $R$ este o relație de echivalență pe $X$ și $x\in X$, clasa lui $x$ este
+\[
+ [x]=\widehat{X}=\{y\in X\mid (x,y)\in R\}.
+\]
+Elementul $x$ se numește \emph{reprezentant} al clasei. Clasele de
+echivalență alcătuiesc o partiție a lui $X$.
+\end{definition}
+
+\section{Cardinalitate și tipuri de mulțimi}
+
+\begin{definition}[Mulțimi echipotente]
+Mulțimile $A$ și $B$ sunt \emph{echipotente}, notat $A\sim B$, dacă există o
+bijecție $f:A\to B$. În acest caz, ele au aceeași cardinalitate:
+$|A|=|B|$.
+\end{definition}
+
+Mulțimile echipotente pot avea elemente de naturi diferite.
+
+\noindent Relația de echipotență este reflexivă, simetrică și tranzitivă,
+deci este o relație de echivalență între mulțimi. Prin \emph{cardinalitate}
+comparăm mărimea mulțimilor; prin \emph{ordine} studiem structura dată de o
+relație de ordine. Acestea sunt idei distincte.
+
+\noindent\textit{Observație din notițe:} pentru mulțimile infinite,
+compararea cardinalității nu este la fel de evidentă ca pentru mulțimile
+finite; apare întrebarea dacă infinitul este numărabil.
+
+\begin{definition}[Mulțime finită]
+O mulțime $A$ este finită dacă există $n\in\N$ cu
+\[
+ A\sim\{0,1,\ldots,n-1\}.
+\]
+Pentru $n=0$, mulțimea din dreapta este vidă. Atunci $|A|=n$; în
+particular, $\varnothing$ are cardinalitatea $0$.
+\end{definition}
+
+\begin{definition}[Mulțime numărabil infinită]
+O mulțime $A$ este numărabil infinită dacă $A\sim\N$, adică există o
+bijecție $f:\N\to A$. O mulțime este \emph{cel mult numărabilă} dacă este
+finită sau numărabil infinită.
+\end{definition}
+
+\noindent Intuitiv, elementele unei mulțimi numărabil infinite pot fi
+enumerate $a_0,a_1,a_2,\ldots$ fără omisiuni și fără repetări. În notițele
+tastate, distincția dintre „numărabilă” și „cel mult numărabilă” este
+formulată în acest sens.
+
+\noindent\textit{Întrebare notată personal:} în legătură cu bazele din
+algebra liniară (de exemplu, pentru spații de polinoame), cum putem
+găsi o bază atunci când mulțimea nu este numărabilă?
+
+\section{De ce \texorpdfstring{$\Z$}{Z} este numărabilă}
+
+Numerele întregi se pot așeza în șirul
+\[
+  0,-1,1,-2,2,-3,3,\ldots
+\]
+Acest șir definește bijecția $f:\N\to\Z$ dată de
+\[
+ f(n)=
+ \begin{cases}
+  \dfrac n2, & n\text{ par},\\[5pt]
+  -\dfrac{n+1}{2}, & n\text{ impar}.
+ \end{cases}
+\]
+Într-adevăr, $f(0)=0$, $f(1)=-1$, $f(2)=1$, $f(3)=-2$ etc.
+Orice întreg apare exact o dată, așadar $\Z\sim\N$.
+
+\noindent\textit{Exercițiu notat pentru acasă:} arată riguros că $f$
+este bijectivă și verifică ce mulțime este codomeniul.
+
+\note{Expresia tastată pentru ramura impară are paranteze ambigue; fotografia
+tablei și șirul $0,-1,1,-2,\ldots$ confirmă formula $-(n+1)/2$.}
+
+\section{Numerele raționale}
+
+\noindent În notițe: „Câte numere naturale sunt, atâtea numere întregi
+sunt; câte întregi avem, atâtea raționale avem.”
+
+La tablă, raționalele sunt reprezentate prin fracții
+\[
+ \Q=\left\{\frac pq\;\middle|\;p\in\Z,\ q\in\Nstar,
+ \gcd(|p|,q)=1\right\}.
+\]
+Condiția de coprimalitate alege o reprezentare redusă, cu numitor pozitiv,
+pentru fiecare rațional. O fracție precum $2/2$ apare în grila de perechi,
+dar reprezintă același număr ca $1/1$.
+
+\begin{proposition}
+Mulțimea $\Q$ este numărabil infinită.
+\end{proposition}
+\begin{proof}[Ideea argumentului de la tablă]
+Așezăm perechile $(p,q)$, cu $p\in\Z$ și $q\in\Nstar$, într-o grilă.
+Le parcurgem pe diagonale, astfel încât orice pereche să fie întâlnită
+după un număr finit de pași. La enumerarea valorilor $p/q$, păstrăm numai
+prima apariție a fiecărui rațional (echivalent, putem păstra numai perechile
+cu $\gcd(|p|,q)=1$). Obținem astfel o enumerare a lui $\Q$ fără repetiții.
+Cum $\Z\subseteq\Q$ este infinită, $\Q$ este numărabil infinită.
+\end{proof}
+
+\noindent În notițele de la tablă, această construcție este descrisă
+drept „matricea” cu care se enumeră fracțiile și se obține o bijecție
+între $\Z$ și $\Q$ (prin compunere cu o enumerare a lui $\Z$).

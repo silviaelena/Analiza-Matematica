@@ -1,0 +1,270 @@
+% Curs 3 — 13 octombrie 2026
+% Transcriere dupa cele 9 pagini din Curs3Analiza.pdf.
+% Nota editoriala: pasajele suplimentare sunt marcate explicit ca ADĂUGAT.
+% Fisierul foloseste pachetele amsmath/amsthm si macrocomenzile \R, \N din main.tex.
+
+\section{Serii numerice}
+\noindent\textit{Cursul 3 — 13 octombrie 2026. Capitolul 1.}
+
+\subsection{Condiția necesară de convergență}
+\textbf{Teoremă (continuare de la cursul 2).} Dacă seria $\sum_{n=0}^{\infty}a_n$ este convergentă, atunci
+\[
+\lim_{n\to\infty}a_n=0.
+\]
+\noindent\textbf{PFI (Pauză de Fortificare Intelectuală).} \textit{Read the books!}
+\par\noindent\textbf{Observație (din notițe).} Reciproca este falsă.
+\par\noindent\textbf{Exemplu.} Seria armonică $\displaystyle\sum_{n=1}^{\infty}\frac1n$ este divergentă (demonstrat în cursul 2), deși $1/n\to0$.
+
+\medskip\noindent\textbf{Olivier (1827).} În notițe apare afirmația istorică, infirmată ulterior: pentru termeni pozitivi descrescători, condiția $na_n\to0$ ar implica $\sum a_n$ convergentă.
+\par\noindent\textbf{Abel (1828).} Contraexemplu:
+\[
+\sum_{n\ge 2}\frac{1}{n\ln n}\qquad\text{(divergentă).}
+\]
+\noindent Rezultă că Olivier a greșit în afirmația de suficiență.
+\begin{quote}\small\textbf{Context suplimentar (adăugat; verificare istorică).} Afirmația lui Olivier era formulată, pentru un șir pozitiv și descrescător, drept echivalență între convergența seriei și $na_n\to0$. Abel a infirmat sensul invers: pentru $a_n=1/(n\ln n)$ avem $na_n=1/\ln n\to0$, deși seria diverge. Sensul direct, cu ipotezele de pozitivitate și descreștere, este adevărat și este cunoscut ca teorema lui Olivier. Sursă: C. P. Niculescu și G. T. Prăjitură, \emph{Some remarks on Olivier's theorem}, \url{https://www.mathematics-and-its-applications.com/preview/june2014/data/articolul5.pdf}.\end{quote}
+
+\subsection{Șiruri Cauchy și criteriul lui Cauchy pentru serii}
+\noindent\textbf{Ideea din curs.} Seria $\sum a_n$ este convergentă dacă și numai dacă șirul sumelor parțiale $(s_n)$ este convergent; în $\R$ aceasta este echivalentă cu proprietatea de a fi șir Cauchy.
+\par\noindent\textbf{Teoremă.} Fie $(a_n)$ un șir de numere reale. Atunci
+\[
+\sum_{n=1}^{\infty}a_n\text{ este convergentă}
+\quad\Longleftrightarrow\quad
+\forall\varepsilon>0\ \exists n_0\in\N\ \forall n\ge n_0\ \forall p\in\N^*:\ |s_{n+p}-s_n|<\varepsilon.
+\]
+\noindent În notițe:
+\[
+s_n=a_1+a_2+\dots+a_n,\qquad
+s_{n+p}-s_n=a_{n+1}+\dots+a_{n+p}.
+\]
+\[
+\boxed{|a_{n+1}+a_{n+2}+\dots+a_{n+p}|<\varepsilon.}
+\]
+\noindent\textit{Vom avea nevoie de teorema conform căreia $\R$ este complet.}
+\begin{quote}\small\textbf{Completare demonstrație (adăugată).} Prin definiție, suma seriei este limita șirului $(s_n)$, dacă această limită există. În $\R$, un șir este convergent dacă și numai dacă este Cauchy (completitudinea lui $\R$). Proprietatea Cauchy scrie $|s_m-s_n|<\varepsilon$ pentru $m,n$ suficient de mari; luăm $m=n+p$. Identitatea telescopică de mai sus transformă aceasta în condiția încadrată. Pentru sensul invers, dacă este verificată condiția pentru toate $p\ge1$, pentru orice $m>n\ge n_0$ alegem $p=m-n$; obținem că $(s_n)$ este Cauchy, deci convergent.\end{quote}
+
+\subsection{Serii cu termeni nenegativi}
+\noindent\textit{O să avem criterii (sau mai sunt numite „teste”).} În curs se disting criterii de comparație (exemple) și criterii care folosesc seria geometrică (mai jos).
+\par\noindent\textbf{Exemple fundamentale:} seria geometrică și seria armonică generalizată (Riemann).
+\begin{quote}\small\textbf{Context suplimentar (adăugat).} În manualele în limba engleză se folosește \emph{convergence tests}: \emph{comparison test}, \emph{limit comparison test}, \emph{root test}. Vezi OpenStax, \emph{Calculus Volume 2}, secțiunile 5.4 și 5.6: \url{https://openstax.org/books/calculus-volume-2/pages/5-4-comparison-tests}.\end{quote}
+
+\subsubsection{1. Seria geometrică}
+\[
+\sum_{n=0}^{\infty}q^n
+=\lim_{m\to\infty}(q^0+q^1+\dots+q^{m-1})
+=\lim_{m\to\infty}\frac{q^m-1}{q-1}
+=\frac{1}{1-q},\qquad |q|<1.
+\]
+\noindent\textit{În notițe: de ce $q^{m}$? Cum luăm $q$ în raport cu $1$? Cazuri $q>1$, $q=1$, $0<q<1$, $q<-1$.}
+\[
+\boxed{\sum_{n=0}^{\infty}q^n=\frac1{1-q},\qquad q\in(-1,1).}
+\]
+\[
+\sum_{n=0}^{\infty}q^n\text{ converge}\quad\Longleftrightarrow\quad |q|<1.
+\]
+\noindent\textbf{TODO (din notițe):} \textit{Look here, on how we got to $1/(1-q)$.}
+\begin{quote}\small\textbf{Completare demonstrație (adăugată).} Notăm $S_m=1+q+\cdots+q^{m-1}$. Atunci $qS_m=q+q^2+\cdots+q^m$, așadar $(1-q)S_m=1-q^m$. Dacă $|q|<1$, $q^m\to0$ și $S_m\to1/(1-q)$. Dacă $|q|\ge1$, termenul general $q^n$ nu tinde la $0$, deci seria diverge. La $q=-1$ sumele oscilează.\end{quote}
+
+\subsubsection{2. Seria armonică generalizată (Riemann)}
+\noindent\textit{În notițe: „este și seria Riemann”; TODO: ipoteza lui Riemann (plan complex).}
+\[
+\sum_{n=1}^{\infty}\frac{1}{n^{\alpha}}\text{ este convergentă}
+\quad\Longleftrightarrow\quad \alpha>1.
+\]
+\[
+\alpha\le1\quad\Longrightarrow\quad\text{serie divergentă}.
+\]
+\begin{quote}\small\textbf{Context suplimentar (adăugat).} Seria de tip $p$ (\emph{$p$-series}) este $\sum 1/n^p$. Legătura cu funcția zeta a lui Riemann apare prin $\zeta(s)=\sum_{n=1}^\infty n^{-s}$, inițial pentru partea reală a lui $s$ mai mare decât $1$. \emph{Ipoteza lui Riemann} este o altă problemă, referitoare la zerourile funcției zeta continuate analitic; ea nu este necesară criteriilor de convergență folosite aici.\end{quote}
+
+\subsection{Criteriul de comparație cu inegalități}
+\noindent Fie $(a_n)$ și $(b_n)$ șiruri de numere nenegative, cu
+\[
+a_n\le b_n,\qquad \forall n.
+\]
+\noindent Atunci:
+\[
+\begin{cases}
+\text{a) }\sum b_n\text{ convergentă}\ \Longrightarrow\ \sum a_n\text{ convergentă},\\
+\text{b) }\sum a_n\text{ divergentă}\ \Longrightarrow\ \sum b_n\text{ divergentă}.
+\end{cases}
+\]
+\noindent\textbf{Demonstrație, a).} Pentru sumele parțiale $s_n=a_1+\dots+a_n$ și $t_n=b_1+\dots+b_n$:
+\[
+0\le s_n\le t_n.
+\]
+\noindent Șirul $(s_n)$ este crescător (termeni nenegativi) și mărginit superior dacă $\sum b_n$ converge. Deci $(s_n)$ converge, ceea ce înseamnă că $\sum a_n$ converge.
+\par\noindent\textbf{Demonstrație, b).} Dacă $\sum a_n$ diverge, deoarece $(s_n)$ este crescător, $s_n\to+\infty$. Din $t_n\ge s_n$ rezultă $t_n\to+\infty$, deci $\sum b_n$ diverge.
+\begin{quote}\small\textbf{Observație (adăugată).} În demonstrația de mai sus se presupune că termenii sunt nenegativi; fără această ipoteză argumentele cu monotonia sumelor parțiale nu funcționează.\end{quote}
+
+\subsubsection{Exercițiu: comparație cu o serie Riemann}
+\[
+\sum_{n=1}^{\infty}\sin\!\left(\frac{n}{n^3+1}\right).
+\]
+\noindent\textit{În notițe: $\sin(n/(n^3+1))\to0$ nu este suficient. Cadranul I; folosim $\sin x<x<\tan x$ pentru $x\in(0,\pi/2)$. TODO: prove this.}
+\[
+0<\sin\!\left(\frac{n}{n^3+1}\right)
+<\frac{n}{n^3+1}<\frac{n}{n^3}=\frac1{n^2}.
+\]
+\noindent Cum $\sum_{n=1}^{\infty}1/n^2$ este convergentă (serie Riemann), seria din exercițiu este convergentă.
+\begin{quote}\small\textbf{Completare demonstrație (adăugată):} Pentru $0<x<\pi/2$, $\sin x<x$ se poate demonstra geometric prin compararea ariilor unui triunghi înscris, ale unui sector circular și ale unui triunghi tangent în cercul unitate; rezultă $\sin x<x<\tan x$. Alternativ, funcția $f(x)=x-\sin x$ are $f(0)=0$ și $f'(x)=1-\cos x>0$ pe $(0,\pi/2)$.\end{quote}
+
+\subsection{Criteriul de comparație cu limite}
+\noindent\textit{Seriile de puteri nu ajută să aproximăm integralele greu de rezolvat. Seriile Fourier sunt folosite în procesarea semnalelor.} [Paranteză consemnată în notițe.]
+\par\noindent Fie $(a_n)$, $(b_n)$ două șiruri de numere reale, cu $a_n\ge0$ și $b_n>0$. Presupunem
+\[
+\lim_{n\to\infty}\frac{a_n}{b_n}=\ell\in[0,+\infty].
+\]
+\noindent\textbf{Cazurile din curs:}
+\begin{enumerate}
+\item Dacă $\ell\in(0,+\infty)$, atunci $\sum a_n$ și $\sum b_n$ au aceeași natură (convergente sau divergente simultan); în notițe se scrie $\sum a_n\sim\sum b_n$.
+\item Dacă $\ell=0$, atunci $a_n\ll b_n$: $\sum b_n$ convergentă implică $\sum a_n$ convergentă; $\sum a_n$ divergentă implică $\sum b_n$ divergentă.
+\item Dacă $\ell=+\infty$, atunci $b_n\ll a_n$: $\sum a_n$ convergentă implică $\sum b_n$ convergentă; $\sum b_n$ divergentă implică $\sum a_n$ divergentă.
+\end{enumerate}
+\noindent\textbf{Demonstrație (doar cazul 1 în notițe).} Din $a_n/b_n\to\ell>0$ rezultă
+\[
+\forall\varepsilon>0\ \exists n_0\ \forall n\ge n_0:\quad
+\left|\frac{a_n}{b_n}-\ell\right|<\varepsilon.
+\]
+\noindent Alegem $\varepsilon=\ell/2$. Atunci
+\[
+-\frac\ell2<\frac{a_n}{b_n}-\ell<\frac\ell2,
+\qquad
+\frac\ell2<\frac{a_n}{b_n}<\frac{3\ell}2,
+\]
+\[
+\boxed{\frac\ell2 b_n<a_n<\frac{3\ell}2b_n.}
+\]
+\noindent De aici rezultă că seriile au aceeași natură, prin criteriul de comparație cu inegalități.
+\begin{quote}\small\textbf{Completare demonstrație (adăugată; cazurile 2 și 3).} Dacă $\ell=0$, pentru $\varepsilon=1$ avem, de la un rang încolo, $0\le a_n<b_n$. Aplicăm comparația directă. Dacă $\ell=+\infty$, de la un rang încolo $a_n/b_n>1$, adică $a_n>b_n$. Primele finit multe elemente ale unei serii nu schimbă natura convergenței.\end{quote}
+
+\noindent\textbf{Lanțul din notițe (pagina 6; de verificat pentru ce valori ale lui $n$):}
+\[
+\frac{1}{2n^2}<\frac{1}{n^2}<\frac{1}{2^n}<\frac{1}{n}.
+\]
+\noindent Sub termenii lanțului sunt indicate naturile: $(C)$, $(C)$, $(D)$, $(D)$.
+\begin{quote}\small\textbf{Observație matematică (adăugată).} Inegalitatea $1/n^2<1/2^n$ nu este adevărată pentru toți $n$ și nici de la un anumit rang încolo. Mai mult, $\sum 2^{-n}$ este convergentă, nu divergentă. Am păstrat lanțul și marcajele originale ca atare, dar ele necesită corecție matematică. Un exemplu corect de comparație a ordinelor este $2^{-n}<n^{-2}<n^{-1}$ pentru $n$ suficient de mare; primele două serii converg, ultima diverge.\end{quote}
+
+\subsection*{Notă de cercetare din pagina 6: seria Flint Hills}
+\noindent\textbf{TODO (din notițe):} \textit{Read about this unsolved series:}
+\[
+\sum_{n=1}^{\infty}\frac{1}{n^3\sin^2n}.
+\]
+\begin{quote}\small\textbf{Context suplimentar (adăugat; actualizare noiembrie 2026).} Este cunoscută drept \emph{Flint Hills series}, iar convergența sa este legată de aproximațiile raționale ale lui $\pi$. Un articol din septembrie 2026 descrie încă problema drept nerezolvată (\url{https://arxiv.org/abs/2609.12338}). În octombrie 2026 a apărut o demonstrație propusă care susține $\mu(\pi)=2$ și, drept consecință, convergența seriei (\url{https://github.com/openai/math/blob/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/build/main.tex}). Statutul acestei demonstrații trebuie deosebit de un rezultat acceptat și verificat independent; păstrăm formularea profesorului la data cursului (13 octombrie 2026).\end{quote}
+
+\subsubsection{Exercițiu: $\sum\sin(1/n)$}
+\[
+\sum_{n=1}^{\infty}\sin\!\left(\frac1n\right).
+\]
+\noindent\textit{În notițe: $(0,\pi/2)$, cadranul I; $\sin(1/n)<1/n$ și seria armonică diverge. Dar comparația în această direcție nu ajută; inegalitatea nu are efectul dorit. Folosim altceva.}
+\par\noindent\textbf{Paranteze și TODO-uri din curs:}
+\begin{itemize}
+\item \textit{TODO: Metoda Simplex (în triunghi, la rezolvarea ecuațiilor?); a rezolvat 2 conjecturi.}
+\item \textit{Nash $\Rightarrow$ teoria jocurilor.}
+\item \textit{Stirling: $n!\sim (n/e)^n\sqrt{2\pi n}$. „Ce e aici?”}
+\item \textit{TODO: Metoda lui Gauss.}
+\item \textit{Serii asimptotic echivalente, când raportul lor devine din ce în ce mai echilibrat.}
+\end{itemize}
+\begin{quote}\small\textbf{Context suplimentar (adăugat).} Metoda Simplex este un algoritm de optimizare liniară; legătura exactă cu exercițiul nu reiese din notițe. Nash este asociat cu teoria jocurilor. Formula lui Stirling este un exemplu de echivalență asimptotică; aceasta explică de ce poate apărea într-o discuție despre comparația prin limite, fără a pretinde că este parte a demonstrației exercițiului. „Metoda lui Gauss” rămâne un TODO nespecificat.\end{quote}
+\noindent\textbf{Revenim la exercițiu:}
+\[
+\lim_{n\to\infty}\frac{\sin(1/n)}{1/n}=1
+\quad\Longrightarrow\quad \sin(1/n)\sim\frac1n.
+\]
+\[
+\sum_{n=1}^{\infty}\sin\!\left(\frac1n\right)
+\text{ are aceeași natură cu }\sum_{n=1}^{\infty}\frac1n
+\quad\Longrightarrow\quad\boxed{\text{divergentă}.}
+\]
+\begin{quote}\small\textbf{Completare demonstrație (adăugată).} Notăm $x_n=1/n$, astfel încât $x_n\to0^+$. Limita fundamentală $\lim_{x\to0}\sin x/x=1$ implică $\sin(x_n)/x_n\to1$. Aplicăm cazul $\ell=1$ al criteriului de comparație prin limite.\end{quote}
+
+\subsubsection{Exercițiu: alegerea seriei de comparație}
+\[
+\sum_{n=1}^{\infty}\frac{n\sqrt n}{\sqrt{n^5+2n^3+1}},\qquad a_n=\frac{n\sqrt n}{\sqrt{n^5+2n^3+1}}.
+\]
+\noindent\textbf{Întrebări din notițe.} Q1: Cu cine asemănăm? Cu ce numitor și numărător? $n^{3/2}$, $n^{5/2}$. Q2: „Înseamnă să fim riguroși și să demonstrăm.”
+\par\noindent Alegem $b_n=1/n$ și calculăm
+\[
+\lim_{n\to\infty}\frac{a_n}{b_n}
+=\lim_{n\to\infty}\frac{n^2\sqrt n}{\sqrt{n^5+2n^3+1}}
+=1.
+\]
+\noindent\textit{TODO (din notițe): solve this at home.}
+\[
+\boxed{\sum a_n\sim\sum\frac1n\quad\Longrightarrow\quad\sum a_n\ \text{divergentă}.}
+\]
+\begin{quote}\small\textbf{Completare demonstrație (adăugată).} Împărțim în fracția de sub limită atât numărătorul, cât și numitorul la $n^{5/2}$: 
+\[
+\frac{n^{5/2}}{\sqrt{n^5+2n^3+1}}
+=\frac{1}{\sqrt{1+2/n^2+1/n^5}}\longrightarrow1.
+\]
+Prin urmare seriile au aceeași natură.\end{quote}
+
+\subsection{Criteriul rădăcinii (radicalului)}
+\noindent Fie $(a_n)$ un șir de numere nenegative. Presupunem că există
+\[
+\lim_{n\to\infty}\sqrt[n]{a_n}=\ell.
+\]
+\noindent Atunci:
+\[
+\begin{cases}
+\ell<1&\Longrightarrow\ \sum a_n\text{ convergentă},\\
+\ell>1&\Longrightarrow\ \sum a_n\text{ divergentă},\\
+\ell=1&\Longrightarrow\ \text{caz de nedeterminare}.
+\end{cases}
+\]
+\noindent\textit{TODO (din notițe): look at this at home; $\lim 1^\infty$ — TODO at home.}
+\par\noindent\textbf{Demonstrație (cazul 1 în notițe).} Dacă $\ell<1$, alegem $r$ cu $\ell<r<1$. Pentru $n$ suficient de mare,
+\[
+\sqrt[n]{a_n}<r\quad\Longrightarrow\quad a_n<r^n.
+\]
+\noindent Cum seria geometrică $\sum r^n$ este convergentă, rezultă că și $\sum a_n$ converge.
+\begin{quote}\small\textbf{Completare demonstrație (adăugată; cazul 2).} Dacă $\ell>1$, alegem $r$ astfel încât $1<r<\ell$. Atunci, pentru $n$ suficient de mare, $\sqrt[n]{a_n}>r$, deci $a_n>r^n>1$; în particular $a_n\not\to0$. Prin condiția necesară de convergență, seria diverge. Pentru $\ell=1$ nu există concluzie universală: $\sum1/n$ diverge, pe când $\sum1/n^2$ converge, și ambele au limita rădăcinii egală cu $1$.\end{quote}
+
+\subsubsection{Exercițiu: radicali de ordinul al treilea}
+\noindent\textbf{Exercițiul din notițe:}
+\[
+\sum_{n=1}^{\infty}\left(\sqrt[3]{n^3+n^2}-\sqrt[3]{n^3-n^2}\right)^n.
+\]
+\noindent Notăm
+\[
+a_n=\left(\sqrt[3]{n^3+n^2}-\sqrt[3]{n^3-n^2}\right)^n.
+\]
+\noindent Criteriul rădăcinii cere
+\[
+\ell=\lim_{n\to\infty}\sqrt[n]{a_n}
+=\lim_{n\to\infty}\left(\sqrt[3]{n^3+n^2}-\sqrt[3]{n^3-n^2}\right).
+\]
+\noindent\textbf{Pagina 9:} \textit{$a^2+ab+b^2$ — amplificăm cu suma produselor celor doi radicali și pătratele lor.}
+\[
+\ell=\lim_{n\to\infty}
+\frac{2n^2}{\left(\sqrt[3]{n^3+n^2}\right)^2+
+\sqrt[3]{(n^3+n^2)(n^3-n^2)}+
+\left(\sqrt[3]{n^3-n^2}\right)^2}
+=\frac23.
+\]
+\noindent\textit{TODO (din notițe): scrie cum s-a amplificat și ce am vrut de fapt în exercițiul acesta.}
+\begin{quote}\small\textbf{Completare demonstrație (adăugată).} Punem $A=\sqrt[3]{n^3+n^2}$ și $B=\sqrt[3]{n^3-n^2}$. Din identitatea $(A-B)(A^2+AB+B^2)=A^3-B^3$ obținem
+\[
+A-B=\frac{A^3-B^3}{A^2+AB+B^2}
+=\frac{(n^3+n^2)-(n^3-n^2)}{A^2+AB+B^2}
+=\frac{2n^2}{A^2+AB+B^2}.
+\]
+Deoarece $A=n\sqrt[3]{1+1/n}$, iar $B=n\sqrt[3]{1-1/n}$, împărțim numărătorul și numitorul la $n^2$:
+\[
+A-B=\frac{2}{(1+1/n)^{2/3}+(1-1/n^2)^{1/3}+(1-1/n)^{2/3}}\longrightarrow\frac{2}{3}.
+\]
+Prin criteriul rădăcinii, deoarece $2/3<1$, seria din exercițiu converge. \emph{Motivația amplificării:} transformăm o diferență de radicali într-un raport ale cărui puteri dominante pot fi simplificate.\end{quote}
+
+\subsection*{Recomandări muzicale ale profesorului}
+\begin{itemize}
+\item Mozart — \emph{Clarinet Concerto}.
+\item Dave Brubeck — \emph{Take Five}.
+\end{itemize}
+
+\subsection*{Surse și referințe suplimentare (adăugate)}
+\begin{itemize}
+\item C. P. Niculescu și G. T. Prăjitură, referință istorică la Olivier și Abel: \url{https://www.mathematics-and-its-applications.com/preview/june2014/data/articolul5.pdf}.
+\item \emph{OpenStax Calculus Volume 2}, Comparison Tests: \url{https://openstax.org/books/calculus-volume-2/pages/5-4-comparison-tests}.
+\item \emph{OpenStax Calculus Volume 2}, Ratio and Root Tests: \url{https://openstax.org/books/calculus-volume-2/pages/5-6-ratio-and-root-tests}.
+\item \emph{Critical convergence and Hausdorff measures for generalized Flint Hills series} (2026): \url{https://arxiv.org/abs/2609.12338}.
+\item Propunerea din 2026 privind exponentul de iraționalitate al lui $\pi$: \url{https://github.com/openai/math/blob/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/build/main.tex}.
+\end{itemize}
